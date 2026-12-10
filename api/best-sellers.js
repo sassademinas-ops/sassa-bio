@@ -34,10 +34,11 @@ async function productCard(id) {
   if (!p || p.published === false) return null;
   const v = (p.variants || [])[0] || {};
   const image = (p.images || [])[0];
-  if (!image) return null;
+  const price = Number(v.promotional_price || v.price);
+  if (!image || !(price > 0)) return null; // brindes grátis não entram na vitrine
   return {
     name: p.name.pt || Object.values(p.name)[0],
-    price: Number(v.promotional_price || v.price),
+    price,
     image: image.src,
     url: p.canonical_url || `https://sassademinas.com.br/produtos/${p.handle.pt}/`,
   };
