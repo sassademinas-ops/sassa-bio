@@ -1,0 +1,6 @@
+{
+  "name": "sassa-bio",
+  "private": true,
+  "scripts": { "test": "node --test lib/rank.test.js lib/handler.test.js" },
+  "engines": { "node": ">=20" }
+}

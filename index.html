@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sassá de Minas | Produtos com sabor de casa de vó</title>
+<meta name="description" content="Queijos, doces e delícias artesanais de Minas, com entrega em todo o Brasil. Veja os mais vendidos da semana.">
+<meta property="og:title" content="Sassá de Minas">
+<meta property="og:description" content="Produtos com sabor de casa de vó! Veja os mais vendidos da semana.">
+<meta property="og:image" content="/assets/logo.png">
+<meta name="theme-color" content="#F6D33C">
+<link rel="icon" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --creme: #FFF6E3;
+    --papel: #FFFDF7;
+    --amarelo: #F6D33C;
+    --amarelo-esc: #E9B91C;
+    --marrom: #4A2E1A;
+    --marrom-2: #6B4528;
+    --vermelho: #C9302C;
+    --verde-zap: #25D366;
+    --sombra: 0 6px 18px rgba(74, 46, 26, .12);
+    --raio: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: Inter, system-ui, sans-serif;
+    color: var(--marrom);
+    background: var(--creme);
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 3px solid var(--vermelho); outline-offset: 3px; border-radius: 12px; }
+
+  /* Toalha xadrez de cozinha mineira no topo */
+  .toalha {
+    height: 150px;
+    background:
+      repeating-linear-gradient(0deg, rgba(246, 211, 60, .55) 0 22px, transparent 22px 44px),
+      repeating-linear-gradient(90deg, rgba(246, 211, 60, .55) 0 22px, transparent 22px 44px),
+      var(--papel);
+    border-bottom: 4px solid var(--amarelo-esc);
+  }
+  main { width: min(100%, 460px); margin: -92px auto 0; padding: 0 18px 40px; }
+
+  header { text-align: center; }
+  .logo {
+    width: 150px; height: 150px; border-radius: 50%;
+    background: #fff; display: grid; place-items: center;
+    margin: 0 auto 14px; box-shadow: var(--sombra);
+    border: 4px solid var(--amarelo);
+  }
+  .logo img { width: 118px; height: auto; }
+  h1 { font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: 1.75rem; letter-spacing: -.01em; }
+  .tagline { font-family: Fraunces, Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.1rem; color: var(--marrom-2); margin-top: 2px; }
+  .redes { display: flex; justify-content: center; gap: 12px; margin: 16px 0 22px; }
+  .redes a {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--papel); border: 1.5px solid rgba(74, 46, 26, .15);
+    transition: transform .15s, background .15s;
+  }
+  .redes a:hover { transform: translateY(-2px); background: var(--amarelo); }
+  .redes svg { width: 20px; height: 20px; fill: var(--marrom); }
+
+  .btn-site {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--marrom); color: var(--creme);
+    border-radius: 999px; padding: 10px 22px 10px 10px;
+    box-shadow: 0 8px 20px rgba(74, 46, 26, .28);
+    transition: transform .15s;
+  }
+  .btn-site:hover { transform: translateY(-2px); }
+  .btn-site .mini { width: 46px; height: 46px; border-radius: 50%; background: var(--amarelo); display: grid; place-items: center; flex: none; }
+  .btn-site .mini img { width: 36px; }
+  .btn-site strong { display: block; font-size: 1rem; letter-spacing: .02em; }
+  .btn-site small { opacity: .8; font-size: .8rem; }
+  .btn-site .seta { margin-left: auto; font-size: 1.3rem; }
+
+  section { margin-top: 30px; }
+  .titulo-secao { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .titulo-secao h2 { font-family: Fraunces, Georgia, serif; font-size: 1.25rem; font-weight: 800; }
+  .triangulo { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 12px solid var(--vermelho); }
+  .selo-data { margin-left: auto; font-size: .72rem; font-weight: 600; background: var(--amarelo); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+
+  .carrossel {
+    display: flex; gap: 12px; overflow-x: auto;
+    scroll-snap-type: x mandatory; padding: 4px 18px 14px;
+    margin: 0 -18px; scrollbar-width: none;
+  }
+  .carrossel::-webkit-scrollbar { display: none; }
+  .produto {
+    flex: 0 0 47%; scroll-snap-align: start;
+    background: var(--papel); border-radius: var(--raio); overflow: hidden;
+    box-shadow: var(--sombra); display: flex; flex-direction: column;
+  }
+  .produto .foto { position: relative; aspect-ratio: 1; background: #F3E7C9; }
+  .produto .foto { overflow: hidden; }
+  .produto .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rank {
+    position: absolute; top: 8px; left: 8px;
+    background: var(--vermelho); color: #fff; font-weight: 700; font-size: .75rem;
+    padding: 3px 8px; border-radius: 999px;
+  }
+  .produto .info { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .produto .nome { font-size: .85rem; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; }
+  .produto .preco { font-weight: 700; font-size: 1rem; }
+  .produto .pix { font-size: .72rem; color: var(--marrom-2); }
+  .produto .ver {
+    margin-top: auto; text-align: center; background: var(--amarelo);
+    font-weight: 700; font-size: .8rem; padding: 8px; border-radius: 999px;
+    transition: background .15s;
+  }
+  .produto:hover .ver { background: var(--amarelo-esc); }
+  .esqueleto .foto, .esqueleto .nome, .esqueleto .preco { background: linear-gradient(90deg, #F3E7C9 25%, #FBF1D9 50%, #F3E7C9 75%); background-size: 200% 100%; animation: brilho 1.2s infinite; border-radius: 8px; color: transparent; }
+  @keyframes brilho { to { background-position: -200% 0; } }
+
+  .campeao {
+    display: block; position: relative; border-radius: 24px; overflow: hidden;
+    box-shadow: var(--sombra); background: var(--papel);
+  }
+  .campeao img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; display: block; }
+  .campeao .faixa {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--amarelo); font-weight: 700; font-size: .8rem;
+    padding: 6px 12px; border-radius: 999px; box-shadow: var(--sombra);
+  }
+  .campeao .rodape { padding: 14px 16px 16px; display: flex; align-items: center; gap: 12px; }
+  .campeao h3 { font-family: Fraunces, Georgia, serif; font-size: 1.15rem; line-height: 1.2; }
+  .campeao p { font-size: .8rem; color: var(--marrom-2); margin-top: 2px; }
+  .campeao .comprar { margin-left: auto; background: var(--marrom); color: var(--creme); font-weight: 700; font-size: .85rem; padding: 10px 16px; border-radius: 999px; white-space: nowrap; }
+
+  .zap {
+    display: block; border-radius: 24px; padding: 18px;
+    background: radial-gradient(circle at 100% 0, #7A5130 0, var(--marrom) 60%);
+    color: var(--creme); box-shadow: 0 8px 20px rgba(74, 46, 26, .28);
+  }
+  .zap .topo { display: flex; align-items: center; gap: 12px; }
+  .zap .icone { width: 44px; height: 44px; border-radius: 50%; background: var(--verde-zap); display: grid; place-items: center; flex: none; }
+  .zap .icone svg { width: 24px; fill: #fff; }
+  .zap strong { display: block; font-size: 1rem; }
+  .zap small { opacity: .8; }
+  .zap .iniciar { display: block; text-align: center; margin-top: 14px; background: rgba(255, 246, 227, .16); padding: 11px; border-radius: 999px; font-weight: 600; font-size: .9rem; transition: background .15s; }
+  .zap:hover .iniciar { background: var(--verde-zap); }
+
+  .links { display: grid; gap: 12px; }
+  .link {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    background: var(--papel); border: 2px solid var(--marrom);
+    border-radius: 999px; padding: 12px 20px;
+    font: inherit; color: inherit; font-weight: 700; font-size: .95rem;
+    cursor: pointer; text-align: left;
+    box-shadow: 4px 4px 0 var(--marrom);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .link:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--marrom); }
+  .link:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--marrom); }
+  .link .emoji { font-size: 1.3rem; }
+  .link small { display: block; font-weight: 500; font-size: .75rem; color: var(--marrom-2); }
+  .link .seta { margin-left: auto; }
+  .link.cupom { background: var(--amarelo); border-style: dashed; }
+
+  footer { text-align: center; margin-top: 36px; font-size: .78rem; color: var(--marrom-2); }
+  footer .fio { width: 60px; height: 3px; background: var(--amarelo-esc); margin: 0 auto 12px; border-radius: 3px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="toalha" aria-hidden="true"></div>
+<main>
+  <header>
+    <div class="logo"><img src="/assets/logo.png" alt="Sassá de Minas, Delícias Mineiras" width="118" height="100"></div>
+    <h1>@sassademinas</h1>
+    <p class="tagline">Produtos com sabor de casa de vó!</p>
+    <nav class="redes" aria-label="Redes sociais">
+      <a href="https://www.instagram.com/sassademinas/" aria-label="Instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@sassademinas" aria-label="TikTok" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 01-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 11-2-2.7V9.5a6.3 6.3 0 105.4 6.2V8.8a8.2 8.2 0 003.8 1V6.7z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@sassademinas" aria-label="YouTube" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <a class="btn-site" data-utm href="https://www.sassademinas.com.br/" target="_blank" rel="noopener">
+    <span class="mini"><img src="/assets/logo.png" alt=""></span>
+    <span><strong>ACESSE NOSSO SITE</strong><small>Entrega em todo o Brasil</small></span>
+    <span class="seta" aria-hidden="true">→</span>
+  </a>
+
+  <section aria-labelledby="t-mais">
+    <div class="titulo-secao">
+      <span class="triangulo" aria-hidden="true"></span>
+      <h2 id="t-mais">Mais vendidos da semana</h2>
+      <span class="selo-data" id="selo-data" hidden></span>
+    </div>
+    <div class="carrossel" id="carrossel" aria-live="polite">
+      <div class="produto esqueleto" aria-hidden="true"><div class="foto"></div><div class="info"><div class="nome">.</div><div class="preco">.</div></div></div>
+      <div class="produto esqueleto" aria-hidden="true"><div class="foto"></div><div class="info"><div class="nome">.</div><div class="preco">.</div></div></div>
+      <div class="produto esqueleto" aria-hidden="true"><div class="foto"></div><div class="info"><div class="nome">.</div><div class="preco">.</div></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-campeao">
+    <a class="campeao" data-utm href="https://sassademinas.com.br/produtos/queijo-canastra-irmaos-faria/" target="_blank" rel="noopener">
+      <img src="https://acdn-us.mitiendanube.com/stores/004/306/445/products/whatsapp-image-2024-12-12-at-15-41-46-4-ca92cf73f151a98dbf17340289426919-640-0.webp" alt="Queijo Canastra Irmãos Faria" loading="lazy">
+      <span class="faixa">🏆 Campeão de vendas</span>
+      <div class="rodape">
+        <div><h3 id="t-campeao">Queijo Canastra Irmãos Faria</h3><p>Direto da Serra da Canastra</p></div>
+        <span class="comprar">Comprar</span>
+      </div>
+    </a>
+  </section>
+
+  <section>
+    <a class="zap" href="https://wa.me/5511972669994?text=Oi%20Sass%C3%A1!%20Vim%20pela%20bio%20do%20Instagram." target="_blank" rel="noopener">
+      <div class="topo">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zM12 0a12 12 0 00-10.3 18L0 24l6.2-1.6A12 12 0 1012 0z"/></svg></span>
+        <span><strong>WhatsApp: compras e dúvidas</strong><small>(11) 97266-9994</small></span>
+      </div>
+      <span class="iniciar">Iniciar conversa →</span>
+    </a>
+  </section>
+
+  <section class="links" aria-label="Mais links">
+    <a class="link" href="https://chat.whatsapp.com/CoZvBtbz9yHIxN8966riog" target="_blank" rel="noopener">
+      <span class="emoji" aria-hidden="true">🧀</span>
+      <span>Entrar no Grupo VIP<small>Ofertas antes de todo mundo</small></span>
+      <span class="seta" aria-hidden="true">→</span>
+    </a>
+    <a class="link" data-utm href="https://sassademinas.com.br/cestas-e-kits/" target="_blank" rel="noopener">
+      <span class="emoji" aria-hidden="true">🧺</span>
+      <span>Cestas e Kits para presentear<small>Um pedacinho de Minas pra quem você ama</small></span>
+      <span class="seta" aria-hidden="true">→</span>
+    </a>
+    <button class="link cupom" type="button" id="cupom">
+      <span class="emoji" aria-hidden="true">🎟️</span>
+      <span>Cupom <b>SASSA5</b><small id="cupom-txt">5% off na primeira compra. Toque para copiar</small></span>
+    </button>
+  </section>
+
+  <footer>
+    <div class="fio"></div>
+    Feito com carinho mineiro · Sassá de Minas desde 2019
+  </footer>
+</main>
+
+<script>
+  const UTM = 'utm_source=instagram&utm_medium=bio&utm_campaign=linkbio';
+  const comUtm = (url) => url + (url.includes('?') ? '&' : '?') + UTM;
+  document.querySelectorAll('[data-utm]').forEach((a) => (a.href = comUtm(a.href)));
+
+  const brl = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  fetch('/api/best-sellers')
+    .then((r) => r.json())
+    .then(({ products, updatedAt, source }) => {
+      if (source !== 'live') document.getElementById('t-mais').textContent = 'Os queridinhos da casa';
+      else {
+        const selo = document.getElementById('selo-data');
+        selo.textContent = 'atualizado ' + new Date(updatedAt).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+        selo.hidden = false;
+      }
+      document.getElementById('carrossel').innerHTML = products.map((p, i) => `
+        <a class="produto" href="${esc(comUtm(p.url))}" target="_blank" rel="noopener">
+          <div class="foto"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"><span class="rank">#${i + 1}</span></div>
+          <div class="info">
+            <span class="nome">${esc(p.name)}</span>
+            <span class="preco">${brl(p.price)}</span>
+            <span class="pix">${brl(p.price * 0.95)} no Pix</span>
+            <span class="ver">Ver produto</span>
+          </div>
+        </a>`).join('');
+    })
+    .catch(() => {
+      document.querySelector('#t-mais').closest('section').hidden = true;
+    });
+
+  const cupom = document.getElementById('cupom');
+  cupom.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('SASSA5'); } catch (e) {}
+    document.getElementById('cupom-txt').textContent = 'Copiado! Cole no carrinho ✔';
+  });
+</script>
+</body>
+</html>
